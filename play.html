@@ -140,7 +140,6 @@
 
   <div class="edge" aria-hidden="true">
     <span class="jack" id="jackOut">line out</span>
-    <span class="jack" id="jackPower">DC 5-9V power</span>
     <span class="jack" id="jackMidi">MIDI in</span>
     <span class="push dim" id="edgeInfo">switched off</span>
   </div>
@@ -537,7 +536,6 @@
     $('powerBtn').textContent = running ? 'switch off' : 'switch on';
     $('powerBtn').classList.toggle('primary', !running);
     $('powerLed').style.setProperty('--b', running ? 1 : 0);
-    $('jackPower').classList.toggle('lit', running);
     $('jackOut').classList.toggle('lit', running);
     $('edgeInfo').textContent = running ? `running · ${ctx.sampleRate / 1000} kHz${node ? '' : ' · compatibility mode'}` : 'switched off';
     if (!running) for (const id of ['envLed', 'pulsarLed', 'clockLed', 'randomLed', 'peakLed']) $(id).style.setProperty('--b', 0);
