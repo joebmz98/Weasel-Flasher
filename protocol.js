@@ -85,7 +85,7 @@ export const PANEL_SECTIONS = [
   { title: 'Complex oscillator', fields: [
     { key: 'complexWave', label: 'waveform', options: ['saw', 'square', 'triangle'], def: 0 },
     { key: 'polarity', label: 'polarity', options: ['+', '-'], def: 0 },
-    { key: 'midiFollow', label: 'midi', options: ['off', 'on'], def: 0 },
+    { key: 'midiFollow', label: 'midi', options: ['off', 'on'], def: 1 },
   ] },
   { title: 'Dual lo pass gate', fields: [
     { key: 'lpg1Mode', label: 'level 1 (complex)', options: ['voltage ctrld. amp', 'lo pass filter', 'combination'], def: 2 },

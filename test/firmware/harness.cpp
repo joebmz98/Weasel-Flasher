@@ -13,7 +13,7 @@ System::MemoryRegion System::GetProgramMemoryRegion() { return MemoryRegion::INT
 }
 extern "C" void dsy_dma_invalidate_cache_for_buffer(int32_t *, size_t) {}
 int boots = 0;
-static uint8_t panelState[weasel::PANEL_COUNT] = {0,0,0,0,0,0,0,0,2,0,0,2,0,0};
+static uint8_t panelState[weasel::PANEL_COUNT] = {0,0,0,0,0,0,0,0,2,0,0,2,1,0};  // power-up modes (midi follow on, 1.2.1+)
 static void rdPanel(uint8_t *o) { memcpy(o, panelState, weasel::PANEL_COUNT); }
 static void wrPanel(const uint8_t *i) { memcpy(panelState, i, weasel::PANEL_COUNT); }
 static void hook(weasel::Editor *e) { e->onBootloader = []() { boots++; }; e->readPanel = rdPanel; e->writePanel = wrPanel; }
