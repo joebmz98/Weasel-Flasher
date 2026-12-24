@@ -227,7 +227,7 @@ function WEASEL_ENGINE() {
       this.stepOn = [true, true, true, true, true];
       // panel modes (cycled by the mode buttons)
       this.m = { seqTrigger: 0, seqStages: 0, envTrigger: 0, envMode: 0, pulsarTrigger: 0, randomTrigger: 0,
-                 modWave: 0, modType: 0, lpg2Mode: 2, complexWave: 0, polarity: 0, lpg1Mode: 2, midiFollow: 0, clockMode: 0 };
+                 modWave: 0, modType: 0, lpg2Mode: 2, complexWave: 0, polarity: 0, lpg1Mode: 2, midiFollow: 1, clockMode: 0 };
       this.master = 0.6;
 
       this.complexOsc = new Osc(sr); this.complexOsc.wave = WAVE_SIN;

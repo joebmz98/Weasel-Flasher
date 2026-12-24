@@ -458,20 +458,21 @@
     return ms >= 1000 ? (ms / 1000).toFixed(2) + 's' : ms >= 10 ? Math.round(ms) + 'ms' : ms.toFixed(1) + 'ms';
   }
 
-  // modes: the order the buttons step through, '*' = power-on
+  // modes: [label, options by value, power-on value ('*'), the order the panel button steps
+  // through if it isn't value order]
   const MODES = {
     seqTrigger: ['trigger select', ['clock', 'pulsar', 'midi'], 0],
     seqStages: ['stages', ['5', '4', '3'], 0],
     envTrigger: ['trigger select', ['sequencer', 'pulsar', 'midi'], 0],
     envMode: ['mode', ['transient', 'sustain', 'oscillating'], 0],
-    pulsarTrigger: ['trigger select', ['sequencer', 'midi', 'free'], 0],
+    pulsarTrigger: ['trigger select', ['sequencer', 'midi', 'free'], 0, [0, 2, 1]],  // firmware 1.2.1+
     lpg1Mode: ['level 1 (complex)', ['voltage ctrld. amp', 'lo pass filter', 'combination'], 2],
     lpg2Mode: ['level 2 (modulation)', ['voltage ctrld. amp', 'lo pass filter', 'combination'], 2],
-    modWave: ['waveform', ['sine', 'triangle', 'sawtooth', 'square'], 0],
+    modWave: ['waveform', ['sine', 'triangle', 'sawtooth', 'square'], 0, [0, 1, 3, 2]],  // firmware 1.2.2+
     modType: ['modulation', ['fm', 'am'], 0],
     complexWave: ['waveform', ['saw', 'square', 'triangle'], 0],
     polarity: ['polarity', ['+', '-'], 0],
-    midiFollow: ['midi', ['off', 'on'], 0],
+    midiFollow: ['midi', ['off', 'on'], 1],
     clockMode: ['mode', ['free', 'sync'], 0],
     randomTrigger: ['trigger select', ['sequencer', 'pulsar', 'midi'], 0],
   };
@@ -625,7 +626,7 @@
   }
   function renderMode(key) { const r = modeViews[key][S.modes[key]]; if (r) r.checked = true; }
   document.querySelectorAll('[data-mode]').forEach((box) => {
-    const key = box.dataset.mode, [label, options, def] = MODES[key];
+    const key = box.dataset.mode, [label, options, def, order] = MODES[key];
     const fs = document.createElement('fieldset');
     fs.className = 'opts';
     fs.innerHTML = `<legend></legend>`;
@@ -648,7 +649,8 @@
     btn.addEventListener('click', () => {
       if (key === 'midiFollow') return;  // press / hold / release handled by the MIDI shift below
       if (shiftEdit(key)) return;        // lo pass gate buttons while the MIDI shift is on
-      setMode(key, (S.modes[key] + 1) % options.length);
+      if (order) setMode(key, order[(order.indexOf(S.modes[key]) + 1) % order.length]);
+      else setMode(key, (S.modes[key] + 1) % options.length);
     });
     modeBtns[key] = btn; modeSets[key] = fs;
     box.append(fs, btn);

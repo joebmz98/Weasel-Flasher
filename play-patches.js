@@ -3,7 +3,7 @@
 // ([source, destination], sources 0-3, destinations 0-6, as in matrixStates).
 const WEASEL_PATCHES = (() => {
   const MODES = { seqTrigger: 0, seqStages: 0, envTrigger: 0, envMode: 0, pulsarTrigger: 0, randomTrigger: 0,
-    modWave: 0, modType: 0, lpg2Mode: 2, complexWave: 0, polarity: 0, lpg1Mode: 2, midiFollow: 0, clockMode: 0 };
+    modWave: 0, modType: 0, lpg2Mode: 2, complexWave: 0, polarity: 0, lpg1Mode: 2, midiFollow: 1, clockMode: 0 };
   const POTS = {
     0: 0.5, 1: 0.5, 2: 0.5, 3: 0.5, 4: 0.5,
     5: 0.1, 6: 0.3, 7: 0.4, 8: 0, 9: 0.3,
